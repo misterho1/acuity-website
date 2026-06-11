@@ -66,6 +66,7 @@
   }
 
   // ---------- Smooth-scroll to in-page anchors ----------
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (e) => {
       const id = a.getAttribute("href").slice(1);
@@ -73,7 +74,10 @@
       const target = document.getElementById(id);
       if (!target) return;
       e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+      // Make non-interactive targets (e.g. <main> via the skip link) focusable
+      // so keyboard focus actually moves, not just the scroll position.
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
     });
   });

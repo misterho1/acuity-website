@@ -27,7 +27,6 @@
   <url><loc>https://expectacuity.com/locations/salt-lake-city/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://expectacuity.com/locations/park-city/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
-  <url><loc>https://expectacuity.com/client-login/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://expectacuity.com/make-a-payment/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://expectacuity.com/check-my-refund/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 
